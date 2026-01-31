@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hiii Babyyyy 💖</title>
+  <style>@keyframes pop {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
+}
+.choice-btn {
+  background: #ffb6c1;
+  border: none;
+  padding: 10px 18px;
+  font-size: 16px;
+  border-radius: 20px;
+  margin: 5px;
+  cursor: pointer;
+}
+.run-btn {
+  position: relative;
+  background: white;
+  color: #ff5e8e;
+  border: none;
+  padding: 12px 20px;
+  font-size: 18px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-top: 30px;
+}
+.surprise-btn {
+  background: white;
+  color: #ff5e8e;
+  border: none;
+  padding: 12px 20px;
+  font-size: 18px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-top: 30px;
+}
+
+#heartConfetti {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+    body {
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      text-align: center;
+      font-family: 'Comic Sans MS', cursive;
+      height: 100vh;
+      margin: 0;
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 48px;
+      margin-top: 120px;
+    }
+
+    p {
+      font-size: 22px;
+      width: 80%;
+      margin: auto;
+    }
+
+    .heart {
+      font-size: 40px;
+      animation: float 1.5s infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body><p style="font-size:22px; margin-top:40px;">
+  Do you miss me? 🥺
+</p>
+
+<button onclick="answerYes()" class="choice-btn">Yes</button>
+<button onclick="answerYes()" class="choice-btn">YES 😭</button>
+
+<p id="answerText" style="display:none; font-size:22px; margin-top:20px;">
+  I knew it 😌💖  
+  Missing you toooo 🫶
+</p>
+<button id="runBtn" class="run-btn">
+  Click me if you can 😏
+</button>
+
+<button onclick="showSurprise()" class="surprise-btn">
+  Don’t click this 👀
+</button>
+
+<p id="surpriseText" style="display:none; font-size:22px; margin-top:20px;">
+  Okay fineee 🙈💖<br>
+  This website is only for you.<br>
+   I loveeee youuuuu soooo muchhhhh🫶
+</p>
+
+<canvas id="heartConfetti"></canvas>
+
+  <h1>Hiii Babyyyy💖</h1>
+
+  <p>
+    I loveeeeee youuuuu babyyyy🫶  
+   
+  </p>
+
+  <div class="heart">💗💗💗</div>
+<script>
+const canvas = document.getElementById("heartConfetti");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let hearts = [];
+
+for (let i = 0; i < 120; i++) {
+  hearts.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    size: Math.random() * 20 + 10,
+    speed: Math.random() * 2 + 1,
+    opacity: Math.random()
+  });
+}
+
+function drawHeart(x, y, size, opacity) {
+  ctx.globalAlpha = opacity;
+  ctx.fillStyle = "pink";
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.bezierCurveTo(x - size/2, y - size/2, x - size, y + size/3, x, y + size);
+  ctx.bezierCurveTo(x + size, y + size/3, x + size/2, y - size/2, x, y);
+  ctx.fill();
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  hearts.forEach(h => {
+    drawHeart(h.x, h.y, h.size, h.opacity);
+    h.y += h.speed;
+    if (h.y > canvas.height) {
+      h.y = -20;
+      h.x = Math.random() * canvas.width;
+    }
+  });
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+<script>
+function answerYes() {
+  document.getElementById("answerText").style.display = "block";
+}
+</script>
+<script>
+document.addEventListener("click", function(e) {
+  const heart = document.createElement("div");
+  heart.innerHTML = "💗";
+  heart.style.position = "absolute";
+  heart.style.left = e.pageX + "px";
+  heart.style.top = e.pageY + "px";
+  heart.style.fontSize = "24px";
+  heart.style.animation = "pop 1s ease forwards";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 1000);
+});
+</script>
+
+</body><script>
+const btn = document.getElementById("runBtn");
+
+btn.addEventListener("mouseover", () => {
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 200 - 100;
+  btn.style.transform = `translate(${x}px, ${y}px)`;
+});
+</script>
+<script>
+function showSurprise() {
+  document.getElementById("surpriseText").style.display = "block";
+}
+</script>
+
+</html>
+
